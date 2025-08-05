@@ -1,0 +1,30 @@
+import { Controller, Get } from '@nestjs/common';
+import { PostsService } from './posts.service';
+
+
+interface PostModel{
+  id: number,
+  author : string;
+  title :  string;
+  content : string;
+  likeCount : number;
+  commentCount : number;
+}
+
+let posts: PostModel[] = [
+  {
+    id: 1, 
+    author: 'newjeans_official',
+    title: '뉴진스 민지',
+    content: '메이크업 고치고 있는 민지',
+    likeCount: 100000,
+    commentCount: 99999,
+  }
+]
+
+@Controller('posts')
+export class PostsController {
+  constructor(private readonly postsService: PostsService) {}
+
+  
+}
